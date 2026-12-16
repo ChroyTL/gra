@@ -222,6 +222,7 @@
                 <img src="logo_tulisan.png" alt="GRANADA" class="h-6 sm:h-8 w-auto object-contain">
             </a>
 
+            <!-- Menu Desktop -->
             <nav class="hidden md:flex space-x-8 text-sm font-semibold">
                 <a href="#hero" class="hover:text-amber-600 transition">Beranda</a>
                 <a href="#tentang" class="hover:text-amber-600 transition">Tentang Kami</a>
@@ -231,9 +232,31 @@
                 <a href="#kontak" class="hover:text-amber-600 transition">Kontak</a>
             </nav>
 
-            <a href="#sponsorship" class="hidden sm:inline-block bg-[#700000] hover:bg-[#900000] text-[#fdf6e3] font-bold px-4 py-2 rounded-lg tuing-hover shadow">
+            <!-- Tombol Desktop -->
+            <a href="#sponsorship" class="hidden md:inline-block bg-[#700000] hover:bg-[#900000] text-[#fdf6e3] font-bold px-4 py-2 rounded-lg tuing-hover shadow">
                 Dukung Kami
             </a>
+
+            <!-- Tombol Garis Tiga (Mobile) -->
+            <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#700000] hover:bg-amber-200/60 focus:outline-none transition">
+                <i id="mobileMenuIcon" class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#fdf6e3] border-t border-amber-300/60 shadow-lg">
+            <nav class="flex flex-col px-5 py-4 space-y-3 text-sm font-semibold text-[#700000]">
+                <a href="#hero" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Beranda</a>
+                <a href="#tentang" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Tentang Kami</a>
+                <a href="#agenda" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Agenda Acara</a>
+                <a href="#sponsor-lampau" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Sponsor Kami</a>
+                <a href="#sponsorship" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Sponsorship</a>
+                <a href="#kontak" class="mobile-nav-link py-1.5 hover:text-amber-600 transition">Kontak</a>
+                <a href="#sponsorship" class="mobile-nav-link mt-2 text-center bg-[#700000] hover:bg-[#900000] text-[#fdf6e3] font-bold px-4 py-2.5 rounded-lg shadow">
+                    Dukung Kami
+                </a>
+            </nav>
         </div>
     </header>
 
@@ -569,6 +592,30 @@
     <!-- JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Hamburger Menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+            if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    mobileMenuIcon.classList.toggle('fa-bars', isHidden);
+                    mobileMenuIcon.classList.toggle('fa-times', !isHidden);
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenuIcon.classList.add('fa-bars');
+                        mobileMenuIcon.classList.remove('fa-times');
+                    });
+                });
+            }
+
+            // Tuing Scroll Animation
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('show');
@@ -577,6 +624,7 @@
 
             document.querySelectorAll('.tuing-card').forEach(el => observer.observe(el));
 
+            // 1447H Recap Carousel
             const wrap = document.getElementById('recapWrap');
             const viewport = document.getElementById('recapViewport');
             const track = document.getElementById('recapTrack');
