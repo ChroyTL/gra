@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRANADA 1447 H - Gerakan Ramadhan Anak Muda</title>
+    <title>Granada 1448H</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
         html { scroll-behavior: smooth; }
-        body { 
-            font-family: 'Poppins', sans-serif; 
+        body {
+            font-family: 'Poppins', sans-serif;
             background-color: #fffdfa;
             overflow-x: hidden;
         }
@@ -25,7 +30,7 @@
             opacity: 0;
             transform: translateY(40px) scale(0.95);
         }
-        
+
         .tuing-card.show {
             opacity: 1;
             transform: translateY(0) scale(1);
@@ -44,44 +49,116 @@
             transform: scale(0.96) !important;
         }
 
-        /* 2. AGENDA FULL-IMAGE BANNER SLIDER */
-        .agenda-banner-slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            gap: 1.5rem;
-            padding: 1rem 0.5rem 2rem 0.5rem;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        /* Hide Scrollbar */
-        .agenda-banner-slider::-webkit-scrollbar {
-            display: none;
-        }
-        .agenda-banner-slider {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Kartu Banner Memanjang dengan Foto Full Latar Belakang */
-        .agenda-full-banner {
-            flex: 0 0 90%;
-            max-width: 650px; /* Ukuran Banner Memanjang */
-            height: 360px; /* Tinggi Banner */
-            scroll-snap-align: center;
-            border-radius: 1.5rem;
-            overflow: hidden;
+        /* 2. AGENDA 1447H RECAP — INFINITE CENTER GLOW CAROUSEL */
+        .recap-wrap {
             position: relative;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
-            border: 2px solid #f59e0b;
+            width: 100%;
+            user-select: none;
+        }
+
+        .recap-viewport {
+            width: 100%;
+            overflow: hidden;
+            padding: 2rem 0 1.25rem 0;
+        }
+
+        .recap-track {
+            display: flex;
+            align-items: center;
+            will-change: transform;
+        }
+
+        .recap-track.is-animated {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .recap-item {
+            flex: 0 0 76vw;
+            max-width: 520px;
+            padding: 0 0.5rem;
+            box-sizing: border-box;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+            transform: scale(0.82);
+            opacity: 0.42;
+            filter: brightness(0.75);
+            cursor: pointer;
         }
 
         @media (min-width: 768px) {
-            .agenda-full-banner {
-                flex: 0 0 580px;
-                height: 380px;
+            .recap-item {
+                flex: 0 0 480px;
+                max-width: 480px;
+                padding: 0 0.75rem;
             }
+        }
+
+        .recap-item.is-center {
+            transform: scale(1.04);
+            opacity: 1;
+            filter: brightness(1);
+            cursor: default;
+            z-index: 10;
+        }
+
+        .recap-photo-box {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: #1a0707;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            transition: box-shadow 0.45s ease;
+        }
+
+        .recap-item.is-center .recap-photo-box {
+            box-shadow:
+                0 0 32px rgba(245, 158, 11, 0.35),
+                0 0 60px rgba(112, 0, 0, 0.22),
+                0 20px 42px rgba(0, 0, 0, 0.24);
+        }
+
+        .recap-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            pointer-events: none;
+        }
+
+        .recap-caption-box {
+            max-width: 640px;
+            margin: 1.25rem auto 0 auto;
+            text-align: center;
+            padding: 0 1rem;
+            min-height: 115px;
+        }
+
+        .recap-caption-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #700000;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 768px) {
+            .recap-caption-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        .recap-caption-sub {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #92400e;
+            margin-top: 0.25rem;
+        }
+
+        .recap-caption-desc {
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-top: 0.5rem;
         }
 
         /* 3. SPONSOR RUNNING CAROUSEL */
@@ -96,7 +173,7 @@
         .marquee-content {
             flex-shrink: 0;
             display: flex;
-            justify-around;
+            justify-content: space-around;
             min-width: 100%;
             gap: 1.5rem;
             animation: scroll 38s linear infinite;
@@ -140,12 +217,11 @@
     <!-- Header / Navbar -->
     <header class="fixed w-full bg-[#fdf6e3]/95 backdrop-blur-md text-[#700000] z-50 shadow-md border-b border-amber-300/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
-            
             <a href="#hero" class="flex items-center space-x-3">
                 <img src="logo.png" alt="Logo Granada" class="h-8 sm:h-10 w-auto object-contain">
                 <img src="logo_tulisan.png" alt="GRANADA" class="h-6 sm:h-8 w-auto object-contain">
             </a>
-            
+
             <nav class="hidden md:flex space-x-8 text-sm font-semibold">
                 <a href="#hero" class="hover:text-amber-600 transition">Beranda</a>
                 <a href="#tentang" class="hover:text-amber-600 transition">Tentang Kami</a>
@@ -154,7 +230,7 @@
                 <a href="#sponsorship" class="hover:text-amber-600 transition">Sponsorship</a>
                 <a href="#kontak" class="hover:text-amber-600 transition">Kontak</a>
             </nav>
-            
+
             <a href="#sponsorship" class="hidden sm:inline-block bg-[#700000] hover:bg-[#900000] text-[#fdf6e3] font-bold px-4 py-2 rounded-lg tuing-hover shadow">
                 Dukung Kami
             </a>
@@ -164,7 +240,6 @@
     <!-- Hero Section Utama -->
     <section id="hero" class="relative w-full h-[60vh] sm:h-[75vh] md:h-[85vh] pt-16 flex items-center justify-center overflow-hidden">
         <img src="banner.png" alt="Banner Granada" class="absolute inset-0 w-full h-full object-cover object-center">
-        
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60 flex items-center justify-center p-4">
             <img src="logo_tulisan.png" alt="Logo Tulisan Granada" class="h-20 sm:h-32 md:h-44 w-auto object-contain filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]">
         </div>
@@ -177,7 +252,7 @@
                 <h2 class="text-3xl font-bold text-[#700000]">Tentang GRANADA</h2>
                 <div class="w-16 h-1 bg-amber-500 mx-auto mt-2 rounded-full"></div>
             </div>
-            <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
                 <div class="bg-white p-6 rounded-2xl border border-amber-200/60 shadow-sm tuing-card tuing-hover">
                     <h3 class="text-xl font-bold text-[#700000] mb-3">Gerakan Ramadhan Anak Muda</h3>
                     <p class="text-slate-700 leading-relaxed mb-4">
@@ -189,21 +264,28 @@
                 </div>
                 <div class="space-y-4">
                     <div class="flex items-start space-x-4 p-4 bg-amber-100/60 rounded-xl border border-amber-200 tuing-card tuing-hover">
-                        <div class="p-3 bg-[#700000] text-amber-300 rounded-lg shadow">
-                            <i class="fas fa-heart text-xl"></i>
+                        <div class="p-3 bg-[#700000] text-amber-300 rounded-lg shadow shrink-0">
+                            <i class="fas fa-eye text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="font-semibold text-[#700000]">Kepedulian Sosial</h4>
-                            <p class="text-sm text-slate-700">Penyaluran bantuan pangan dan kepedulian terhadap masyarakat serta panti asuhan.</p>
+                            <h4 class="font-semibold text-[#700000]">Visi</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed mt-1">
+                                Membangun Granada sebagai wadah pengembangan karakter pemuda dengan semangat kolaborasi dan peran aktif selama bulan Ramadhan.
+                            </p>
                         </div>
                     </div>
                     <div class="flex items-start space-x-4 p-4 bg-red-100/50 rounded-xl border border-red-200 tuing-card tuing-hover">
-                        <div class="p-3 bg-amber-500 text-amber-950 rounded-lg shadow">
-                            <i class="fas fa-users text-xl"></i>
+                        <div class="p-3 bg-amber-500 text-amber-950 rounded-lg shadow shrink-0">
+                            <i class="fas fa-bullseye text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="font-semibold text-[#700000]">Ukhuwah Islamiyah</h4>
-                            <p class="text-sm text-slate-700">Mempererat tali silaturahmi antar generasi muda, warga sekolah, dan masyarakat luas.</p>
+                            <h4 class="font-semibold text-[#700000]">Misi</h4>
+                            <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5 mt-1 leading-relaxed">
+                                <li>Mewujudkan Granada sebagai wadah pengembangan karakter dengan dinamika kegiatan di dalamnya</li>
+                                <li>Mewujudkan Granada sebagai penguat kesadaran diri pemuda tentang akan pentingnya waktu</li>
+                                <li>Menyebarkan kebahagiaan, kepedulian, dan kebermanfaatan di bulan Ramadhan</li>
+                                <li>Menumbuhkan kepekaan sosial terhadap para pemuda bagi masyarakat</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -211,220 +293,136 @@
         </div>
     </section>
 
-    <!-- SECTION RANGKAIAN AGENDA (FULL-IMAGE BANNER SLIDER SEPERTI HERO LOGO) -->
+    <!-- SECTION 1447H RECAP -->
     <section id="agenda" class="py-16 bg-white overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-8 tuing-card">
-                <h2 class="text-3xl font-bold text-[#700000]">Rangkaian Agenda</h2>
+            <div class="text-center mb-4 tuing-card">
+                <h2 class="text-3xl font-bold text-[#700000]">1447H Recap</h2>
                 <p class="text-slate-600 mt-2">Kegiatan-kegiatan seru dan penuh berkah selama bulan Ramadhan</p>
                 <div class="w-16 h-1 bg-amber-500 mx-auto mt-2 rounded-full"></div>
             </div>
+        </div>
 
-            <div class="relative max-w-7xl mx-auto">
-                <!-- Tombol Navigasi Kiri & Kanan -->
-                <button id="slidePrev" class="absolute -left-2 top-1/2 -translate-y-1/2 z-20 bg-[#700000] text-amber-300 p-3.5 rounded-full shadow-lg hover:bg-amber-600 hover:text-white transition hidden md:block">
-                    <i class="fas fa-chevron-left text-lg"></i>
-                </button>
-                <button id="slideNext" class="absolute -right-2 top-1/2 -translate-y-1/2 z-20 bg-[#700000] text-amber-300 p-3.5 rounded-full shadow-lg hover:bg-amber-600 hover:text-white transition hidden md:block">
-                    <i class="fas fa-chevron-right text-lg"></i>
-                </button>
+        <div id="recapWrap" class="recap-wrap">
+            <div id="recapViewport" class="recap-viewport">
+                <div id="recapTrack" class="recap-track">
 
-                <!-- Slider 12 Banner Full Photo -->
-                <div id="agendaSlider" class="agenda-banner-slider">
-
-                    <!-- Banner Agenda 1 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda1.JPG" alt="Cleaning Masjid" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 14 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">1 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Cleaning Masjid</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-map-marker-alt text-amber-400 mr-1"></i> Masjid At-Taqwa, Masjid Nurul Islam, Masjid Al-Ashari</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Menumbuhkan rasa kepedulian terhadap kebersihan tempat ibadah di sekitar.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Cleaning Masjid"
+                        data-sub="14 Feb 2026 • Masjid At-Taqwa, Masjid Nurul Islam, Masjid Al-Ashari"
+                        data-desc="Menumbuhkan rasa kepedulian terhadap kebersihan tempat ibadah di sekitar.">
+                        <div class="recap-photo-box">
+                            <img src="agenda1.JPG" alt="Cleaning Masjid" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 2 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda2.JPG" alt="Takjil On the Road" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 22 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">2 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Takjil On the Road</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-users text-amber-400 mr-1"></i> Masyarakat Umum</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Masyarakat merasa terbantu dan senang setelah menerima takjil.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Takjil On the Road"
+                        data-sub="22 Feb 2026 • Masyarakat Umum"
+                        data-desc="Masyarakat merasa terbantu dan senang setelah menerima takjil.">
+                        <div class="recap-photo-box">
+                            <img src="agenda2.JPG" alt="Takjil On the Road" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 3 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda3.jpg" alt="Mendongeng Asik" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 23 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">3 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Mendongeng Asik</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-child text-amber-400 mr-1"></i> Anak TPA At-Taqwa, Nurul Islam, Al-Ashari, Baiturrahman, Misbahul Munir</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Anak-anak TPA dapat mengetahui dan memahami hal-hal kecil dan membawa keceriaan Ramadhan.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Mendongeng Asik"
+                        data-sub="23 Feb 2026 • Anak TPA At-Taqwa, Nurul Islam, Al-Ashari, Baiturrahman, Misbahul Munir"
+                        data-desc="Anak-anak TPA dapat mengetahui dan memahami hal-hal kecil dan membawa keceriaan Ramadhan.">
+                        <div class="recap-photo-box">
+                            <img src="agenda3.jpg" alt="Mendongeng Asik" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 4 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda4.JPG" alt="Lomba Ramadhan" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 24 - 25 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">4 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Lomba Ramadhan</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-trophy text-amber-400 mr-1"></i> Siswa-siswi SMA Masa Depan</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Siswa-siswi aktif mengikuti lomba yang diadakan serta meningkatkan rasa kompetitif antar siswa.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Lomba Ramadhan"
+                        data-sub="24 - 25 Feb 2026 • Siswa-siswi SMA Masa Depan"
+                        data-desc="Siswa-siswi aktif mengikuti lomba yang diadakan serta meningkatkan rasa kompetitif antar siswa.">
+                        <div class="recap-photo-box">
+                            <img src="agenda4.JPG" alt="Lomba Ramadhan" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 5 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda5.JPG" alt="Granada Festival" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 28 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">5 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Granada Festival</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-star text-amber-400 mr-1"></i> Pelajar dan Masyarakat Umum</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Menumbuhkan rasa semangat dalam menjalani ibadah di bulan Ramadhan.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Granada Festival"
+                        data-sub="28 Feb 2026 • Pelajar dan Masyarakat Umum"
+                        data-desc="Menumbuhkan rasa semangat dalam menjalani ibadah di bulan Ramadhan.">
+                        <div class="recap-photo-box">
+                            <img src="agenda5.JPG" alt="Granada Festival" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 6 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda6.JPG" alt="Mabit di Maskam" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 3 - 4 Maret 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">6 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Mabit di Maskam</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-mosque text-amber-400 mr-1"></i> Siswa-Siswi SMA Masa Depan</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Siswa-Siswi aktif dalam beribadah dan tumbuh rasa motivasi dalam melaksanakan kegiatan ibadah.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Mabit di Maskam"
+                        data-sub="3 - 4 Maret 2026 • Siswa-Siswi SMA Masa Depan"
+                        data-desc="Siswa-Siswi aktif dalam beribadah dan tumbuh rasa motivasi dalam melaksanakan kegiatan ibadah.">
+                        <div class="recap-photo-box">
+                            <img src="agenda6.JPG" alt="Mabit di Maskam" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 7 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda7.JPG" alt="RBSG" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 21 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">7 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Sayur Gratis (RBSG)</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-leaf text-amber-400 mr-1"></i> Masyarakat umum, Panti Asuhan, Petani lokal</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Bantuan pangan berhasil tersalurkan kepada masyarakat dan panti asuhan, daya jual petani terbantu.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Sayur Gratis (RBSG)"
+                        data-sub="21 Feb 2026 • Masyarakat umum, Panti Asuhan, Petani lokal"
+                        data-desc="Bantuan pangan berhasil tersalurkan kepada masyarakat dan panti asuhan, daya jual petani terbantu.">
+                        <div class="recap-photo-box">
+                            <img src="agenda7.JPG" alt="Sayur Gratis (RBSG)" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 8 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda8.JPG" alt="Tarhib Ramadhan" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 16 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">8 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Tarhib Ramadhan</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-fire text-amber-400 mr-1"></i> Anak TPA & Masyarakat Kadirojo</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Mengajak masyarakat turut turun ke jalan meramaikan pawai pembuka Ramadhan.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Tarhib Ramadhan"
+                        data-sub="16 Feb 2026 • Anak TPA & Masyarakat Kadirojo"
+                        data-desc="Mengajak masyarakat turut turun ke jalan meramaikan pawai pembuka Ramadhan.">
+                        <div class="recap-photo-box">
+                            <img src="agenda8.JPG" alt="Tarhib Ramadhan" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 9 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda9.JPG" alt="Mengajar TPA" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 19 - 20 Feb 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">9 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Mengajar TPA</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-book-open text-amber-400 mr-1"></i> Anak-anak TPA</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">3/4 anak TPA hadir dalam sesi TPA khusus yang dibimbing langsung oleh siswa-siswi SMA Masa Depan.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Mengajar TPA"
+                        data-sub="19 - 20 Feb 2026 • Anak-anak TPA"
+                        data-desc="3/4 anak TPA hadir dalam sesi TPA khusus yang dibimbing langsung oleh siswa-siswi SMA Masa Depan.">
+                        <div class="recap-photo-box">
+                            <img src="agenda9.JPG" alt="Mengajar TPA" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 10 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda10.JPG" alt="Roadshow Palestina" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 2 Maret 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">10 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Roadshow Palestina</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-globe text-amber-400 mr-1"></i> Siswa SMA Masa Depan</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Siswa SMA Masa Depan lebih berempati dan mengenal terkait yang terjadi di Palestina saat ini.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Roadshow Palestina"
+                        data-sub="2 Maret 2026 • Siswa SMA Masa Depan"
+                        data-desc="Siswa SMA Masa Depan lebih berempati dan mengenal terkait yang terjadi di Palestina saat ini.">
+                        <div class="recap-photo-box">
+                            <img src="agenda10.JPG" alt="Roadshow Palestina" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 11 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda11.jpeg" alt="Tajudeen Project" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> Ramadhan 1447 H</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">11 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Tajudeen Project</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-hand-holding-heart text-amber-400 mr-1"></i> Muslim Minoritas Ghana (International)</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Menyediakan kebutuhan primer selama berjalannya bulan Ramadhan.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Tajudeen Project"
+                        data-sub="Ramadhan 1447 H • Muslim Minoritas Ghana (International)"
+                        data-desc="Menyediakan kebutuhan primer selama berjalannya bulan Ramadhan.">
+                        <div class="recap-photo-box">
+                            <img src="agenda11.jpeg" alt="Tajudeen Project" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
-                    <!-- Banner Agenda 12 -->
-                    <div class="agenda-full-banner tuing-hover">
-                        <img src="agenda12.JPG" alt="Closing Night" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.src='banner.png'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 p-6 flex flex-col justify-between text-white">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1 rounded-full shadow"><i class="far fa-calendar-alt mr-1"></i> 5 Maret 2026</span>
-                                <span class="text-xs font-bold bg-black/60 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">12 / 12</span>
-                            </div>
-                            <div class="space-y-1.5">
-                                <h3 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase">Closing Night & Bukber</h3>
-                                <p class="text-xs sm:text-sm text-amber-200 font-semibold"><i class="fas fa-utensils text-amber-400 mr-1"></i> Siswa-Siswi SMA Masa Depan</p>
-                                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed line-clamp-3">Merefleksikan Ramadhan di akhir bersama-sama, mengambil hikmah, serta mempererat silaturahmi.</p>
-                            </div>
+                    <div class="recap-item"
+                        data-title="Closing Night"
+                        data-sub="5 Maret 2026 • Siswa-Siswi SMA Masa Depan"
+                        data-desc="Merefleksikan Ramadhan di akhir bersama-sama, mengambil hikmah, serta mempererat silaturahmi.">
+                        <div class="recap-photo-box">
+                            <img src="agenda12.JPG" alt="Closing Night & Bukber" onerror="this.src='banner.png'">
                         </div>
                     </div>
 
                 </div>
+            </div>
+
+            <!-- Penjelasan Terpisah di Bawah Foto yang Sedang di Tengah -->
+            <div id="recapCaption" class="recap-caption-box">
+                <h3 id="recapTitle" class="recap-caption-title"></h3>
+                <p id="recapSub" class="recap-caption-sub"></p>
+                <p id="recapDesc" class="recap-caption-desc"></p>
             </div>
         </div>
     </section>
@@ -432,8 +430,8 @@
     <!-- SECTION SPONSOR SLIDER (22 LOGO) -->
     <section id="sponsor-lampau" class="py-16 bg-[#fdf6e3] overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center tuing-card">
-            <h2 class="text-3xl font-bold text-[#700000]">Our Sponsor</h2>
-            <p class="text-slate-600 mt-2"></p>
+            <h2 class="text-3xl font-bold text-[#700000]">Sponsor & Mitra Granada</h2>
+            <p class="text-slate-600 mt-2">Terima kasih kepada pendukung dan mitra acara Granada</p>
             <div class="w-16 h-1 bg-amber-500 mx-auto mt-2 rounded-full"></div>
         </div>
 
@@ -444,10 +442,10 @@
                 <div class="sponsor-box tuing-hover"><img src="sponsor3.png" alt="Sponsor 3" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor4.png" alt="Sponsor 4" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor5.png" alt="Sponsor 5" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor6.jpeg" alt="Sponsor 6" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor6.png" alt="Sponsor 6" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor7.png" alt="Sponsor 7" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor8.png" alt="Sponsor 8" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor9.jpeg" alt="Sponsor 9" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor9.png" alt="Sponsor 9" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor10.png" alt="Sponsor 10" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor11.png" alt="Sponsor 11" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor12.png" alt="Sponsor 12" onerror="this.src='logo.png'"></div>
@@ -458,7 +456,7 @@
                 <div class="sponsor-box tuing-hover"><img src="sponsor17.png" alt="Sponsor 17" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor18.png" alt="Sponsor 18" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor19.png" alt="Sponsor 19" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor20.jpeg" alt="Sponsor 20" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor20.png" alt="Sponsor 20" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor21.png" alt="Sponsor 21" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor22.png" alt="Sponsor 22" onerror="this.src='logo.png'"></div>
             </div>
@@ -469,10 +467,10 @@
                 <div class="sponsor-box tuing-hover"><img src="sponsor3.png" alt="Sponsor 3" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor4.png" alt="Sponsor 4" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor5.png" alt="Sponsor 5" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor6.jpeg" alt="Sponsor 6" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor6.png" alt="Sponsor 6" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor7.png" alt="Sponsor 7" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor8.png" alt="Sponsor 8" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor9.jpeg" alt="Sponsor 9" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor9.png" alt="Sponsor 9" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor10.png" alt="Sponsor 10" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor11.png" alt="Sponsor 11" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor12.png" alt="Sponsor 12" onerror="this.src='logo.png'"></div>
@@ -483,7 +481,7 @@
                 <div class="sponsor-box tuing-hover"><img src="sponsor17.png" alt="Sponsor 17" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor18.png" alt="Sponsor 18" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor19.png" alt="Sponsor 19" onerror="this.src='logo.png'"></div>
-                <div class="sponsor-box tuing-hover"><img src="sponsor20.jpeg" alt="Sponsor 20" onerror="this.src='logo.png'"></div>
+                <div class="sponsor-box tuing-hover"><img src="sponsor20.png" alt="Sponsor 20" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor21.png" alt="Sponsor 21" onerror="this.src='logo.png'"></div>
                 <div class="sponsor-box tuing-hover"><img src="sponsor22.png" alt="Sponsor 22" onerror="this.src='logo.png'"></div>
             </div>
@@ -495,45 +493,31 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12 tuing-card">
                 <h2 class="text-3xl font-bold text-[#700000]">Paket Sponsorship</h2>
-                <p class="text-slate-600 mt-2">Mari berpartisipasi dan berkontribusi mendukung suksesnya acara GRANADA 1447 H</p>
+                <p class="text-slate-600 mt-2">Mari berpartisipasi dan berkontribusi mendukung suksesnya acara GRANADA 1448 H</p>
                 <div class="w-16 h-1 bg-amber-500 mx-auto mt-2 rounded-full"></div>
             </div>
 
             <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
                 <div class="bg-[#fdf6e3] border border-amber-200 rounded-xl p-5 text-center tuing-card tuing-hover shadow-sm">
-                    <h3 class="font-bold text-lg text-[#700000]">Paket Kolak</h3>
-                    <p class="text-xs text-slate-500 mb-3">Dukungan Dana</p>
+                    <h3 class="font-bold text-lg text-[#700000]">Paket CANON</h3>
                     <p class="text-amber-600 font-bold text-sm">Rp500k - Rp999k</p>
                 </div>
                 <div class="bg-[#fdf6e3] border border-amber-200 rounded-xl p-5 text-center tuing-card tuing-hover shadow-sm">
-                    <h3 class="font-bold text-lg text-[#700000]">Paket Es Buah</h3>
-                    <p class="text-xs text-slate-500 mb-3">Dukungan Dana</p>
+                    <h3 class="font-bold text-lg text-[#700000]">Paket BAGHDAD</h3>
                     <p class="text-amber-600 font-bold text-sm">Rp1,0M - Rp3,4M</p>
                 </div>
                 <div class="bg-[#fdf6e3] border border-amber-200 rounded-xl p-5 text-center tuing-card tuing-hover shadow-sm">
-                    <h3 class="font-bold text-lg text-[#700000]">Paket Gorengan</h3>
-                    <p class="text-xs text-slate-500 mb-3">Dukungan Dana</p>
+                    <h3 class="font-bold text-lg text-[#700000]">Paket ALGEBRA</h3>
                     <p class="text-amber-600 font-bold text-sm">Rp3,5M - Rp3,9M</p>
                 </div>
                 <div class="bg-[#fdf6e3] border border-amber-200 rounded-xl p-5 text-center tuing-card tuing-hover shadow-sm">
-                    <h3 class="font-bold text-lg text-[#700000]">Paket Ketupat</h3>
-                    <p class="text-xs text-slate-500 mb-3">Dukungan Dana</p>
+                    <h3 class="font-bold text-lg text-[#700000]">Paket ANDALUS</h3>
                     <p class="text-amber-600 font-bold text-sm">Rp4,0M - Rp4,9M</p>
                 </div>
                 <div class="border-2 border-amber-500 bg-gradient-to-b from-amber-100 to-amber-200/50 rounded-xl p-5 text-center tuing-card tuing-hover shadow-md">
-                    <h3 class="font-bold text-lg text-[#700000]">Paket Opor Ayam</h3>
-                    <p class="text-xs text-amber-900 font-medium mb-3">Sponsor Utama</p>
+                    <h3 class="font-bold text-lg text-[#700000]">Paket ASTROLABE</h3>
                     <p class="text-[#700000] font-bold text-sm">≥ Rp5.000.000</p>
                 </div>
-            </div>
-
-            <div class="mt-12 bg-[#700000] text-white p-8 rounded-2xl max-w-2xl mx-auto text-center border-2 border-amber-400/50 shadow-xl tuing-card tuing-hover">
-                <h3 class="text-lg font-semibold text-amber-300 mb-2">Transfer Donasi & Sponsorship</h3>
-                <p class="text-amber-100 text-sm mb-4">Bank Mandiri</p>
-                <div class="bg-[#500000] py-3 px-6 rounded-lg inline-block text-2xl font-mono tracking-wider text-amber-300 font-bold mb-2 border border-amber-500/30">
-                    1570013395075
-                </div>
-                <p class="text-xs text-amber-200/80">a.n Hylmi Satria Pradipta</p>
             </div>
         </div>
     </section>
@@ -571,7 +555,7 @@
                         <strong>SMA Masa Depan Yogyakarta</strong><br>
                         Jl. Candi Sambisari, Kadirojo I, Purwomartani, Kalasan, Sleman, D.I. Yogyakarta.
                     </p>
-                    <p class="text-xs text-amber-800/80">Penyelenggara: Panitia GRANADA 1447 H - Siswa SMA Masa Depan</p>
+                    <p class="text-xs text-amber-800/80"></p>
                 </div>
             </div>
         </div>
@@ -579,13 +563,12 @@
 
     <!-- Footer -->
     <footer class="bg-[#500000] text-amber-200/80 py-8 text-center text-sm border-t border-amber-500/20">
-        <p>Copyright 2026 &copy; Granada </p>
+        <p>&copy; 2026 GRANADA - Gerakan Ramadhan Anak Muda. SMA Masa Depan Yogyakarta.</p>
     </footer>
 
-    <!-- JAVASCRIPT AUTOMATIC SLIDE 3 DETIK + NAVIGASI MANUAL -->
+    <!-- JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Observer Tuing Tuing Scroll
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('show');
@@ -594,42 +577,105 @@
 
             document.querySelectorAll('.tuing-card').forEach(el => observer.observe(el));
 
-            // Logic Auto Scroll 3 Detik Banner Agenda
-            const slider = document.getElementById('agendaSlider');
-            const prevBtn = document.getElementById('slidePrev');
-            const nextBtn = document.getElementById('slideNext');
-            
-            let autoSlideTimer;
-            const scrollAmount = 600; // Jarak geser per step
+            const wrap = document.getElementById('recapWrap');
+            const viewport = document.getElementById('recapViewport');
+            const track = document.getElementById('recapTrack');
+            const titleEl = document.getElementById('recapTitle');
+            const subEl = document.getElementById('recapSub');
+            const descEl = document.getElementById('recapDesc');
+            if (!wrap || !viewport || !track) return;
 
-            const startAutoSlide = () => {
-                autoSlideTimer = setInterval(() => {
-                    if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 15) {
-                        slider.scrollTo({ left: 0, behavior: 'smooth' }); // Reset balik ke awal
-                    } else {
-                        slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            const originalItems = Array.from(track.querySelectorAll('.recap-item'));
+            const total = originalItems.length;
+            const cloneCount = 3;
+
+            const headClones = originalItems.slice(0, cloneCount).map(el => el.cloneNode(true));
+            const tailClones = originalItems.slice(-cloneCount).map(el => el.cloneNode(true));
+
+            tailClones.forEach(clone => track.insertBefore(clone, track.firstChild));
+            headClones.forEach(clone => track.appendChild(clone));
+
+            const allItems = Array.from(track.querySelectorAll('.recap-item'));
+            let currentIndex = cloneCount;
+            let isTransitioning = false;
+            let autoTimer;
+
+            function renderCaption(item) {
+                if (!item) return;
+                titleEl.textContent = item.dataset.title || '';
+                subEl.textContent = item.dataset.sub || '';
+                descEl.textContent = item.dataset.desc || '';
+            }
+
+            function positionTrack(animate = true) {
+                track.classList.toggle('is-animated', animate);
+
+                allItems.forEach((item, idx) => {
+                    item.classList.toggle('is-center', idx === currentIndex);
+                });
+
+                const activeItem = allItems[currentIndex];
+                if (!activeItem) return;
+
+                const viewportCenter = viewport.clientWidth / 2;
+                const itemCenter = activeItem.offsetLeft + (activeItem.offsetWidth / 2);
+                const translateX = viewportCenter - itemCenter;
+
+                track.style.transform = `translate3d(${translateX}px, 0, 0)`;
+                renderCaption(activeItem);
+            }
+
+            function goTo(index, animate = true) {
+                if (isTransitioning && animate) return;
+                currentIndex = index;
+                if (animate) isTransitioning = true;
+                positionTrack(animate);
+            }
+
+            track.addEventListener('transitionend', (e) => {
+                if (e.target !== track) return;
+                isTransitioning = false;
+
+                if (currentIndex >= total + cloneCount) {
+                    currentIndex = currentIndex - total;
+                    positionTrack(false);
+                } else if (currentIndex < cloneCount) {
+                    currentIndex = currentIndex + total;
+                    positionTrack(false);
+                }
+            });
+
+            function next() {
+                goTo(currentIndex + 1, true);
+            }
+
+            function startAuto() {
+                stopAuto();
+                autoTimer = setInterval(next, 3200);
+            }
+
+            function stopAuto() {
+                clearInterval(autoTimer);
+            }
+
+            allItems.forEach((item, idx) => {
+                item.addEventListener('click', () => {
+                    if (idx !== currentIndex) {
+                        isTransitioning = false;
+                        goTo(idx, true);
+                        startAuto();
                     }
-                }, 3000); // 3 Detik
-            };
-
-            const stopAutoSlide = () => clearInterval(autoSlideTimer);
-
-            startAutoSlide();
-
-            // Navigasi Tombol Manual Kiri & Kanan
-            nextBtn.addEventListener('click', () => {
-                slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
             });
 
-            prevBtn.addEventListener('click', () => {
-                slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            });
+            wrap.addEventListener('mouseenter', stopAuto);
+            wrap.addEventListener('mouseleave', startAuto);
+            wrap.addEventListener('touchstart', stopAuto, { passive: true });
+            wrap.addEventListener('touchend', startAuto, { passive: true });
 
-            // Pause auto slide ketika kursor hover atau jari menyentuh slider
-            slider.addEventListener('mouseenter', stopAutoSlide);
-            slider.addEventListener('mouseleave', startAutoSlide);
-            slider.addEventListener('touchstart', stopAutoSlide);
-            slider.addEventListener('touchend', startAutoSlide);
+            window.addEventListener('resize', () => positionTrack(false));
+            requestAnimationFrame(() => positionTrack(false));
+            startAuto();
         });
     </script>
 </body>
